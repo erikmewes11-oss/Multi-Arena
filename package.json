@@ -1,0 +1,13 @@
+{
+  "name": "multiplayer-arena",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small browser multiplayer arena prototype with room codes and leaderboard.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

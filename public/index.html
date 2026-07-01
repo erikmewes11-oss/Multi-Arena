@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multiplayer Arena</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section id="joinScreen" class="join-screen">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <h1>Multiplayer Arena</h1>
+            <p>Raumcode, Link, Arena, Rangliste.</p>
+          </div>
+        </div>
+
+        <form id="joinForm" class="join-panel">
+          <label>
+            Spielername
+            <input id="nameInput" maxlength="18" autocomplete="nickname" placeholder="Dein Name" />
+          </label>
+
+          <div class="join-actions">
+            <button id="createButton" class="primary" type="button">Spiel erstellen</button>
+            <div class="code-row">
+              <input id="codeInput" maxlength="5" autocomplete="off" placeholder="CODE" />
+              <button id="joinButton" type="submit">Beitreten</button>
+            </div>
+          </div>
+
+          <p id="joinMessage" class="message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="gameScreen" class="game-screen" hidden>
+        <header class="topbar">
+          <div class="room-info">
+            <span class="brand-mark small"></span>
+            <strong>Raum <span id="roomCode">-----</span></strong>
+            <span id="playerCount" class="muted">0/5</span>
+          </div>
+          <div class="top-actions">
+            <button id="copyCodeButton" type="button">Code</button>
+            <button id="copyLinkButton" class="primary" type="button">Link kopieren</button>
+            <button id="leaveButton" type="button">Verlassen</button>
+          </div>
+        </header>
+
+        <div class="play-layout">
+          <section class="arena-wrap" aria-label="Arena">
+            <canvas id="arena" width="960" height="620"></canvas>
+          </section>
+
+          <aside class="side-panel">
+            <div class="panel-block">
+              <h2>Rangliste</h2>
+              <ol id="leaderboard" class="leaderboard"></ol>
+            </div>
+            <div class="panel-block">
+              <h2>Spieler</h2>
+              <ul id="playersList" class="players"></ul>
+            </div>
+            <div class="panel-block">
+              <h2>Feed</h2>
+              <ul id="eventFeed" class="events"></ul>
+            </div>
+            <div class="panel-block share">
+              <h2>Einladung</h2>
+              <input id="inviteLink" readonly />
+              <div id="lanLinks" class="lan-links"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
